@@ -33,7 +33,7 @@ interface DownloadDao {
     @Query("UPDATE download_tasks SET status = :status, errorMessage = :err, errorHint = :hint, updatedAt = :now WHERE id = :id")
     suspend fun updateStatus(id: String, status: TaskStatus, err: String = "", hint: String = "none", now: Long = System.currentTimeMillis())
 
-    @Query("UPDATE download_tasks SET status = 'COMPLETED', progress = 100f, outputFilePath = :path, updatedAt = :now WHERE id = :id")
+    @Query("UPDATE download_tasks SET status = 'COMPLETED', progress = 100.0, outputFilePath = :path, updatedAt = :now WHERE id = :id")
     suspend fun markCompleted(id: String, path: String, now: Long = System.currentTimeMillis())
 
     @Query("UPDATE download_tasks SET status = 'PAUSED' WHERE status IN ('DOWNLOADING', 'PROCESSING')")
