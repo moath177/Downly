@@ -85,8 +85,14 @@ fun SettingsScreen(vm: DownlyViewModel) {
             color = c.textSecondary, fontSize = 12.sp
         )
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            SecondaryButton("استيراد cookies.txt") { cookieFilePicker.launch(arrayOf("text/plain", "*/*")) }
-            SecondaryButton("تسجيل دخول مدمج") { showWebViewCookies = true }
+            SecondaryButton(
+                text = "استيراد cookies.txt",
+                onClick = { cookieFilePicker.launch(arrayOf("text/plain", "*/*")) }
+            )
+            SecondaryButton(
+                text = "تسجيل دخول مدمج",
+                onClick = { showWebViewCookies = true }
+            )
         }
         ThinDivider()
 
